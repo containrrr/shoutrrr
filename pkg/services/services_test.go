@@ -36,6 +36,7 @@ var serviceURLs = map[string]string{
 	"smtp":       "smtp://host.tld:25/?fromAddress=from@host.tld&toAddresses=to@host.tld",
 	"teams":      "teams://11111111-4444-4444-8444-cccccccccccc@22222222-4444-4444-8444-cccccccccccc/33333333012222222222333333333344/44444444-4444-4444-8444-cccccccccccc",
 	"telegram":   "telegram://000000000:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA@telegram?channels=channel",
+	"wxpusher":   "wxpusher://:SPT_example@wxpusher/",
 	"xmpp":       "xmpp://",
 	"zulip":      "zulip://mail:key@example.com/?stream=foo&topic=bar",
 }
@@ -44,6 +45,7 @@ var serviceResponses = map[string]string{
 	"pushbullet": `{"created": 0}`,
 	"gotify":     `{"id": 0}`,
 	"telegram":   `{"ok":true,"result":{"message_id":1,"text":"test"}}`,
+	"wxpusher":   `{"code":1000,"data":[{"code":1000}]}`,
 }
 
 var logger = log.New(GinkgoWriter, "Test", log.LstdFlags)
