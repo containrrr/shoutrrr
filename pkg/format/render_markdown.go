@@ -140,7 +140,7 @@ func (MarkdownTreeRenderer) writeFieldExtras(sb *strings.Builder, field *FieldIn
 		sb.WriteString("  Aliases: `")
 		for i, key := range field.Keys {
 			if i == 0 {
-				// Skip primary alias (as it's the same as the field name)
+				// Skip primary key (already shown as the prop name)
 				continue
 			}
 			if i > 1 {
@@ -166,6 +166,11 @@ func (MarkdownTreeRenderer) writeFieldExtras(sb *strings.Builder, field *FieldIn
 
 func (MarkdownTreeRenderer) writeFieldPrimary(sb *strings.Builder, field *FieldInfo) {
 	fieldKey := field.Name
+	// The primary key is what users have to type. Show it instead of the field
+	// name when the two differ (e.g. RequestMethod with key "method").
+	if len(field.Keys) > 0 && !strings.EqualFold(field.Keys[0], field.Name) {
+		fieldKey = field.Keys[0]
+	}
 
 	sb.WriteString("*  __")
 	sb.WriteString(fieldKey)
