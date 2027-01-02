@@ -77,6 +77,26 @@ var _ = Describe("RenderMarkdown", func() {
 		Expect(actual).To(Equal(expected))
 	})
 
+	It("should render the primary key when it differs from the field name", func() {
+		actual := testRenderTree(MarkdownTreeRenderer{HeaderPrefix: `### `}, &struct {
+			RequestMethod string `key:"method,verb" default:"POST"`
+		}{})
+
+		expected := `
+### URL Fields
+
+### Query/Param Props
+
+
+*  __method__  
+  Default: `[1:] + "`POST`" + `  
+  Aliases: ` + "`verb`" + `  
+
+`
+
+		Expect(actual).To(Equal(expected))
+	})
+
 	It("should render possible enum values", func() {
 		actual := testRenderTree(MarkdownTreeRenderer{HeaderPrefix: `### `}, &testEnummer{})
 
